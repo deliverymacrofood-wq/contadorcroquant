@@ -1,0 +1,154 @@
+```html id="l9yq3q"
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Vendas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .contador {
+            font-size: 100px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #222;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            padding: 20px 35px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .menos {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .mais {
+            background: #27ae60;
+            color: white;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>CONTADOR DE VENDAS</h1>
+
+        <div class="contador" id="contador">0</div>
+
+        <div class="botoes">
+            <button class="menos" onclick="diminuir()">−1</button>
+            <button class="mais" onclick="aumentar()">+1</button>
+        </div>
+
+        <div id="mensagem">Carregando...</div>
+    </div>
+
+    <script>
+        const CHAVE = "contador_vendas";
+
+        // Busca o contador salvo
+        function carregarContador() {
+            const valorSalvo = localStorage.getItem(CHAVE);
+
+            if (valorSalvo !== null) {
+                return Number(valorSalvo);
+            }
+
+            return 0;
+        }
+
+        // Variável do contador
+        let quantidade = carregarContador();
+
+        // Elementos da página
+        const contador = document.getElementById("contador");
+        const mensagem = document.getElementById("mensagem");
+
+        // Atualiza a tela
+        function atualizarTela() {
+            contador.textContent = quantidade;
+            mensagem.textContent = "Último valor salvo: " + quantidade;
+        }
+
+        // Salva no localStorage
+        function salvarContador() {
+            try {
+                localStorage.setItem(CHAVE, String(quantidade));
+                mensagem.textContent = "✓ Salvo com sucesso: " + quantidade;
+            } catch (erro) {
+                mensagem.textContent = "Erro ao salvar: " + erro.message;
+                console.error("Erro no localStorage:", erro);
+            }
+        }
+
+        // Aumenta +1
+        function aumentar() {
+            quantidade++;
+            salvarContador();
+            atualizarTela();
+        }
+
+        // Diminui -1
+        function diminuir() {
+            if (quantidade > 0) {
+                quantidade--;
+                salvarContador();
+                atualizarTela();
+            }
+        }
+
+        // Carrega o valor ao abrir a página
+        atualizarTela();
+    </script>
+
+</body>
+</html>
+```
