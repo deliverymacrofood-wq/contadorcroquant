@@ -1,10 +1,11 @@
-```html id="l9yq3q"
+```html id="p8m4v2"
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contador de Vendas</title>
+
+    <title>Contador de Vendas - Equipe</title>
 
     <style>
         * {
@@ -15,47 +16,60 @@
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            background: white;
-            width: 90%;
-            max-width: 500px;
-            padding: 40px 25px;
-            text-align: center;
-            border-radius: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            padding: 20px;
         }
 
         h1 {
-            margin-top: 0;
+            text-align: center;
             color: #333;
+            margin-bottom: 30px;
+        }
+
+        .equipe {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .vendedor {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .nome {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
         }
 
         .contador {
-            font-size: 100px;
+            font-size: 55px;
             font-weight: bold;
-            margin: 20px 0;
+            margin: 15px 0;
             color: #222;
         }
 
         .botoes {
             display: flex;
-            gap: 15px;
             justify-content: center;
+            gap: 10px;
         }
 
         button {
             border: none;
-            border-radius: 12px;
-            padding: 20px 35px;
-            font-size: 28px;
+            border-radius: 10px;
+            width: 75px;
+            height: 55px;
+            font-size: 25px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .menos {
@@ -68,85 +82,145 @@
             color: white;
         }
 
-        #mensagem {
-            margin-top: 20px;
-            font-size: 14px;
-            color: #666;
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .equipe {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .vendedor {
+                padding: 15px 8px;
+            }
+
+            .nome {
+                font-size: 18px;
+            }
+
+            .contador {
+                font-size: 42px;
+            }
+
+            button {
+                width: 55px;
+                height: 50px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>CONTADOR DE VENDAS</h1>
+    <h1>🏆 CONTADOR DE VENDAS</h1>
 
-        <div class="contador" id="contador">0</div>
-
-        <div class="botoes">
-            <button class="menos" onclick="diminuir()">−1</button>
-            <button class="mais" onclick="aumentar()">+1</button>
-        </div>
-
-        <div id="mensagem">Carregando...</div>
-    </div>
+    <div class="equipe" id="equipe"></div>
 
     <script>
-        const CHAVE = "contador_vendas";
+        // Lista dos vendedores
+        const vendedores = [
+            "Hugo",
+            "Jeronimo",
+            "Leo",
+            "André",
+            "Felipe",
+            "Gilvan",
+            "Taciana",
+            "Joyce",
+            "Karlone",
+            "Fernanda",
+            "Fagna",
+            "Taisa",
+            "Francielly",
+            "Rozivan",
+            "Wagner",
+            "Dani"
+        ];
 
-        // Busca o contador salvo
-        function carregarContador() {
-            const valorSalvo = localStorage.getItem(CHAVE);
+        const equipe = document.getElementById("equipe");
 
-            if (valorSalvo !== null) {
-                return Number(valorSalvo);
+        // Cria todos os contadores
+        vendedores.forEach((nome, index) => {
+
+            // Cria uma chave única para cada vendedor
+            const chave = "contador_" + index;
+
+            // Busca o valor salvo
+            let quantidade = localStorage.getItem(chave);
+
+            // Se não tiver valor salvo, começa em 0
+            if (quantidade === null) {
+                quantidade = 0;
+            } else {
+                quantidade = Number(quantidade);
             }
 
-            return 0;
-        }
+            // Cria o cartão do vendedor
+            const vendedor = document.createElement("div");
+            vendedor.className = "vendedor";
 
-        // Variável do contador
-        let quantidade = carregarContador();
+            vendedor.innerHTML = `
+                <div class="nome">${nome}</div>
 
-        // Elementos da página
-        const contador = document.getElementById("contador");
-        const mensagem = document.getElementById("mensagem");
+                <div class="contador" id="contador_${index}">
+                    ${quantidade}
+                </div>
 
-        // Atualiza a tela
-        function atualizarTela() {
-            contador.textContent = quantidade;
-            mensagem.textContent = "Último valor salvo: " + quantidade;
-        }
+                <div class="botoes">
+                    <button class="menos" onclick="diminuir(${index})">−1</button>
+                    <button class="mais" onclick="aumentar(${index})">+1</button>
+                </div>
+            `;
 
-        // Salva no localStorage
-        function salvarContador() {
-            try {
-                localStorage.setItem(CHAVE, String(quantidade));
-                mensagem.textContent = "✓ Salvo com sucesso: " + quantidade;
-            } catch (erro) {
-                mensagem.textContent = "Erro ao salvar: " + erro.message;
-                console.error("Erro no localStorage:", erro);
-            }
-        }
+            equipe.appendChild(vendedor);
+        });
 
-        // Aumenta +1
-        function aumentar() {
+        // Função para aumentar
+        function aumentar(index) {
+            const chave = "contador_" + index;
+
+            let quantidade = Number(localStorage.getItem(chave) || 0);
+
             quantidade++;
-            salvarContador();
-            atualizarTela();
+
+            // Salva
+            localStorage.setItem(chave, quantidade);
+
+            // Atualiza na tela
+            document.getElementById("contador_" + index).textContent = quantidade;
         }
 
-        // Diminui -1
-        function diminuir() {
+        // Função para diminuir
+        function diminuir(index) {
+            const chave = "contador_" + index;
+
+            let quantidade = Number(localStorage.getItem(chave) || 0);
+
+            // Não deixa ficar negativo
             if (quantidade > 0) {
                 quantidade--;
-                salvarContador();
-                atualizarTela();
+
+                // Salva
+                localStorage.setItem(chave, quantidade);
+
+                // Atualiza na tela
+                document.getElementById("contador_" + index).textContent = quantidade;
             }
         }
-
-        // Carrega o valor ao abrir a página
-        atualizarTela();
     </script>
 
 </body>
